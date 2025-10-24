@@ -1,0 +1,26 @@
+
+{% extends "layout.html" %}
+{% block contenido %}
+     <form action="/distancia" method="post">
+        <div class="mb-3">
+            <label for="x1" class="form-label">x1: </label>
+            <input type="text" class="form-control" id="x1" name="x1" placeholder="x1">
+        </div>
+        <div class="mb-3">
+            <label for="y1" class="form-label">y1: </label>
+            <input type="text" class="form-control" id="y1" name="y1" placeholder="y1">
+        </div>
+        <div class="mb-3">
+            <label for="x2" class="form-label">x2: </label>
+            <input type="text" class="form-control" id="x2" name="x2" placeholder="x2">
+        </div>
+        <div class="mb-3">
+            <label for="y2" class="form-label">y2: </label>
+            <input type="text" class="form-control" id="y2" name="y2" placeholder="y2">
+        </div>
+        <button type="submit" class="btn btn-primary">Calcular</button>
+    </form>
+    <div class="mt-3">
+        <h3>Resultado: {{ resultado }}</h3>
+    </div>
+{% endblock %}
