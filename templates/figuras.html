@@ -1,22 +1,35 @@
 {% extends "layout.html" %}
 {% block contenido %}
-    
 {% import "_macros.html" as macros %}
- 
-     <h1>Figuras Geometricas</h1>
-     
-     <form action="/figuras" method="post">
-        {{macros.campo1('lado','Lado del cuadrado')}}
 
-        {{macros.campo1('base','Base del triangulo')}}
+<h2>Figuras</h2>
 
-        {{macros.campo1('altura','Altura del triangulo')}}
+<form method="post" action="/figuras">
+    <p>
+        <label><input type="radio" name="figura" value="triangulo" onchange="this.form.submit()" {% if figura == 'triangulo' %}checked{% endif %}> Triángulo</label>
+        <label><input type="radio" name="figura" value="rectangulo" onchange="this.form.submit()" {% if figura == 'rectangulo' %}checked{% endif %}> Rectángulo</label>
+        <label><input type="radio" name="figura" value="pentagono" onchange="this.form.submit()" {% if figura == 'pentagono' %}checked{% endif %}> Pentágono</label>
+        <label><input type="radio" name="figura" value="circulo" onchange="this.form.submit()" {% if figura == 'circulo' %}checked{% endif %}> Círculo</label>
+    </p>
 
-        {{macros.campo1('radio','Radio del circulo')}}
+    {% if figura == "triangulo" %}
+        {{ macros.campo1('base', 'Base', 'number') }}
+        {{ macros.campo1('altura', 'Altura', 'number') }}
+    {% elif figura == "rectangulo" %}
+        {{ macros.campo1('base', 'Base', 'number') }}
+        {{ macros.campo1('altura', 'Altura', 'number') }}
+    {% elif figura == "pentagono" %}
+        {{ macros.campo1('perimetro', 'Perímetro', 'number') }}
+        {{ macros.campo1('apotema', 'Apotema', 'number') }}
+    {% elif figura == "circulo" %}
+        {{ macros.campo1('radio', 'Radio', 'number') }}
+    {% endif %}
 
-        <button type="submit" class="btn btn-primary">Calcular</button>
-     </form>
+    <button type="submit">Calcular</button>
+</form>
 
-     
-   
+{% if area %}
+    <h3>Área del {{ figura }}: {{ area }}</h3>
+{% endif %}
+
 {% endblock %}

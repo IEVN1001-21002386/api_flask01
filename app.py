@@ -34,11 +34,37 @@ def distancia():
         resultado = math.sqrt((x2 - x1)**2 + (y2 - y1)**2)
     return render_template('distancia.html', resultado=resultado)
 
-@app.route("/figuras",methods=['GET','POST'])
-def figuras():
-    return render_template('figuras.html')
 
-  
+@app.route("/figuras", methods=["GET", "POST"])
+def figuras():
+    area = None
+    figura = request.form.get("figura")
+    if request.method == "POST":
+        if figura == "triangulo":
+            base = request.form.get("base")
+            altura = request.form.get("altura")
+            if base and altura:
+                area = (float(base) * float(altura)) / 2
+
+        elif figura == "rectangulo":
+            base = request.form.get("base")
+            altura = request.form.get("altura")
+            if base and altura:
+                area = float(base) * float(altura)
+
+        elif figura == "pentagono":
+            perimetro = request.form.get("perimetro")
+            apotema = request.form.get("apotema")
+            if perimetro and apotema:
+                area = (float(perimetro) * float(apotema)) / 2
+
+        elif figura == "circulo":
+            radio = request.form.get("radio")
+            if radio:
+                area = 3.1416 * (float(radio) ** 2)
+
+    return render_template("figuras.html", figura=figura, area=area)
+
 @app.route("/hola")
 def func():
     return "<h1>Hola!</h1>"
