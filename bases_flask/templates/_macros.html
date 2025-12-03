@@ -1,0 +1,39 @@
+{% macro render_field(field) %}
+  <div class="mb-3">
+    <label for="{{ field.id }}" class="form-label fw-bold">{{ field.label.text }}</label>
+    {{ field(class="form-control", **kwargs) }}
+    {% if field.errors %}
+      <div class="form-text text-danger">
+        {% for error in field.errors %}
+           {{ error }}
+        {% endfor %}
+      </div>
+    {% endif %}
+  </div>
+{% endmacro %}
+
+
+{% macro render_radio(field) %}
+  <div class="mb-3">
+    <label class="form-label fw-bold">{{ field.label.text }}</label><br>
+    {% for subfield in field %}
+      <div class="form-check form-check-inline">
+        {{ subfield(class="form-check-input") }}
+        <label class="form-check-label" for="{{ subfield.id }}">{{ subfield.label.text }}</label>
+      </div>
+    {% endfor %}
+  </div>
+{% endmacro %}
+
+
+{% macro render_check(field) %}
+  <div class="mb-3">
+    <label class="form-label fw-bold">{{ field.label.text }}</label><br>
+    {% for subfield in field %}
+      <div class="form-check form-check-inline">
+        {{ subfield(class="form-check-input") }}
+        <label class="form-check-label" for="{{ subfield.id }}">{{ subfield.label.text }}</label>
+      </div>
+    {% endfor %}
+  </div>
+{% endmacro %}

@@ -1,0 +1,65 @@
+{% extends "layout.html" %}
+
+{% block contenido %}
+<div class="container">
+    <h2>Pizzería</h2>
+
+    <form method="POST">
+        <h5>Cliente</h5>
+        <input type="text" name="nombre" value="{{ cliente.n }}" placeholder="Nombre" class="form-control mb-2">
+        <input type="text" name="direccion" value="{{ cliente.d }}" placeholder="Dirección" class="form-control mb-2">
+        <input type="text" name="telefono" value="{{ cliente.t }}" placeholder="Teléfono" class="form-control mb-3">
+
+        <h5>Pizza</h5>
+        <input type="radio" name="tamano" value="chica"> Chica $40
+        <input type="radio" name="tamano" value="mediana"> Mediana $80  
+        <input type="radio" name="tamano" value="grande"> Grande $120<br>
+        
+        <div class="my-2">
+            <input type="checkbox" name="ingredientes" value="jamon"> Jamón
+            <input type="checkbox" name="ingredientes" value="piña"> Piña
+            <input type="checkbox" name="ingredientes" value="champiñones"> Champiñones
+        </div>
+        
+        <input type="number" name="num_pizzas" value="1" min="1" class="form-control mb-3" style="width: 100px;">
+
+        <button type="submit" name="action" value="agregar" class="btn btn-success">Agregar</button>
+        <button type="submit" name="action" value="quitar" class="btn btn-warning">Quitar</button>
+        <button type="submit" name="action" value="terminar" class="btn btn-danger">Terminar</button>
+    </form>
+
+    {% if pedidos %}
+    <div class="mt-4">
+        <h5>Pedido Actual: ${{ total }}</h5>
+        <table class="table">
+            {% for p in pedidos %}
+            <tr>
+                <td>{{ p.tamano }}</td>
+                <td>{{ p.ing|join(', ') }}</td>
+                <td>{{ p.num }}</td>
+                <td>${{ p.sub }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% endif %}
+
+   {% if ventas %}
+<div class="mt-4">
+ 
+    <h5>Ventas del Día: <span class="text-success">${{ total_dia }}</span></h5>
+    <table class="table">
+        {% for v in ventas %}
+        <tr>
+            <td>{{ v.nombre }}</td>
+            <td>{{ v.direccion }}</td>
+            <td>{{ v.telefono }}</td>
+            <td>{{ v.fecha }}</td>
+            <td>${{ v.total }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endif %}
+</div>
+{% endblock %}

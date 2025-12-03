@@ -1,0 +1,21 @@
+{% extends "layout.html" %}
+{% block contenido %}
+<h1>Clientes Registrados</h1>
+
+{% if clientes %}
+<table border="1" cellpadding="5">
+    <tr><th>Nombre</th><th>Dirección</th><th>Teléfono</th></tr>
+    {% for c in clientes %}
+    <tr>
+        <td>{{ c.nombre }}</td>
+        <td>{{ c.direccion }}</td>
+        <td>{{ c.telefono }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No hay clientes registrados.</p>
+{% endif %}
+
+<a href="/pizzeria"><button>Volver</button></a>
+{% endblock %}
